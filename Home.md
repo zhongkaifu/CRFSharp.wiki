@@ -24,6 +24,7 @@ Training corpus contains many records to describe what the model should be. For 
  When CRFSharp encodes, if the column size is N, according template file describes, the first N-1 columns will usually be used as input data to generate binary feature set and train model. The Nth column (aka last column) is the answer that the model should output. The means, for one record, if we have an ideal encoded model, given all tokens’ the first N-1 columns, the model should output each token’s Nth column data as the entire record’s answer.
 
  There is an example (a bigger training example file is at download section, you can see and download it there):
+
 | !          | PUN | S              |
 | Tokyo      | NNP | S_LOCATION     |
 | and        | CC  | S              |
@@ -45,6 +46,7 @@ Training corpus contains many records to describe what the model should be. For 
 | of         | IN  | M_ORGANIZATION |
 | Texas      | NNP | M_ORGANIZATION |
 | Austin     | NNP | E_ORGANIZATION |
+
 The example is for labeling named entities in records. It has two records and each token has three columns. The first column is the term of a token, the second column is the token’s pos-tag result and the third column is to describe whether the token is a named entity or a part of named entity and its type. The first and the second columns are input data for encoding model, and the third column is the model ideal output as answer.
 
 In above example, we designed output answer as "POS_TYPE". POS means the position of the term in the chunk or named entity, TYPE means the output type of the term. 
@@ -72,3 +74,54 @@ CRFSharpConsole.exe is a command line tool to encode and decode CRF model. By de
 **-shrink** [parameter list...] - Shrink encoded CRF model size 
 
  As the above information shows, the tool provides two run modes. Encode mode is for training model, and decode mode is for testing model. The following paragraphs introduces how to use these two modes.
+
+# Encode model
+This mode is used to train CRF model from training corpus. Besides -encode parameter, the command line parameters as follows:
+**CRFSharpConsole.exe** -encode [parameters list]
+**-template** <filename>: template file name
+**-trainfile** <filename>: training corpus file name
+**-modelfile** <filename>: encoded model file name
+**-maxiter** <integer number>: maximum iteration, when encoding iteration reaches this value, the process will be ended. Default value is 1000
+**-minfeafreq** <integer number>: minimum feature frequency, if one feature's frequency is less than this value, the feature will be dropped. Default value is 2
+**-mindiff** <float-point number>: minimum diff value, when diff less than the value consecutive 3 times, the process will be ended. Default value is 0.0001
+**-thread** <integer number>: threads used to train model. Default value is 1
+**-slotrate** <float-point value>: the maximum slot usage rate threshold when building feature set. it is ranged in (0.0, 1.0). the higher value means longer time to build feature set, but smaller feature set size. Default value is 0.95
+**-hugelexmem** <integer>:  build lexical dictionary in huge mode and shrink starts when used memory reaches this value. This mode can build more lexical items, but slowly. Value ranges [1,100] and default is disabled.
+**-regtype** <type string>: regularization type. L1 and L2 regularization are supported. Default is L2
+**-retrainmodel** <string>: the existing model for re-training.
+**-debug**: encode model as debug mode
+
+Note: either -maxiter reaches setting value or -mindiff reaches setting value in consecutive three times, the training process will be finished and saved encoded model.
+
+Note: -hugelexmem is only used for special task, and it is not recommended for common task, since it costs lots of time for memory shrink in order to load more lexical features into memory
+
+A command line example as follows:
+CRFSharpConsole.exe -encode -template template.1 -trainfile ner.train -modelfile ner.model -maxiter 100 -minfeafreq 1 -mindiff 0.0001 -thread 4 –debug
+
+The entire encoding process contains four main steps as follows:
+ 1. Load train corpus from file, generate and select feature set according templates.
+ 2. Build selected feature set index data as double array trie-tree format, and save them into file
+ 3. Run encoding process iteratively to tune feature values until reach end condition
+ 4. Save encoded feature values into file
+ In step 3, after run each iteration, some detailed encoding information will be show. For example:
+M_RANK_1 [FR=47658, TE=54.84%]
+M_RANK_2:27.07% M_RANK_0:26.65% E_RANK_0:0.31% B_RANK_0:0.21% E_RANK_1:0.19%
+iter=65 terr=0.320290 serr=0.717372 diff=0.0559666295793355 fsize=73762836(1.10% act)
+ Time span: 00:31:56.4866295, Aver. time span per iter: 00:00:29
+The encoding information has two parts. The first part is information about each tag, the second part is information in overview.For each tag, it has two lines information. The first line shows the number of this tag in total (FR) and current token error rate (TE) about this tag. The second line shows this tag's token error distribution. In above example, in No.65 iteration, M_RANK_1 tag's token error rate is 54.84% in total. In these token error, 27.07% is M_RANK_2, 26.65% is M_RANK_0 and so on.For second part (information in overview), some global information is showed.
+**iter** : the number of iteration processed
+**terr** : tag's token error rate in all
+**serr** : record's error rate in all
+**diff** : different between current and previous iteration
+fsize( x% act) : the number of feature set in total, x% act means the number of non-zero value features. In L1 regularization, with the increasement of iter, x% is reduced. In L2 regularization, x% is always 100%.
+Time span : how long the encoding process has been taken
+Aver. time span per iter : the average time span for each iteration
+
+After encoding process is finished, the following files will be generated.
+ file1: **[model file name]**
+ This is model meta data file. It contains model's global parameters, feature templates, output tags and so on.
+ file2: **[model file name]**.feature
+ This is feature set lexical dictionary file. It contains all features's strings and corresponding ids. For high performance, it's built by double array tri-tree. In debug mode, [model file name].feature.raw_text which saves lexical dictionary in raw text will be generated.
+ file3: **[model file name]**.alpha
+ This is feature set weight score file. It contains all features' weight score.
+
