@@ -42,3 +42,6 @@ For TYPE, the example contains many types as follows:
  ORGANIZATION : the name of one organization 
  LOCATION : the name of one location 
  For output answer without TYPE, it's just a normal term, not a named entity. 
+
+# Test file format
+Test file has the similar format as training file. The only different between training and test file is the last column. In test file, all columns are features for CRF model.
