@@ -218,7 +218,7 @@ The following paragraphs show how to use CRFSharpWrapper.dll in a project
 # Encode model
 1. Add CRFSharpWrapper.dll as reference  
 2. Add following code snippet  
-`
+```c#
 int max_iter = 1000;  
 int min_feature_freq = 2;  
 double min_diff = 0.0001;  
@@ -230,7 +230,7 @@ string strEncodedModelFileName = null; //encoded model file name
 bool bDebugMode = false;  
 CRFSharpWrapper.Encoder encoder = new CRFSharpWrapper.Encoder();  
 encoder.Learn(strTemplateFileName, strTrainingCorpus, strEncodedModelFileName, max_iter, min_feature_freq, min_diff, 1, threads_num, slot_usage_rate_threshold, bDebugMode);  
-`
+```
 The Encoder.Learn is wrapped encoder interface. It's defined as follows:
 `
 //encoding CRF model from training corpus  
