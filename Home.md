@@ -24,28 +24,27 @@ Training corpus contains many records to describe what the model should be. For 
  When CRFSharp encodes, if the column size is N, according template file describes, the first N-1 columns will usually be used as input data to generate binary feature set and train model. The Nth column (aka last column) is the answer that the model should output. The means, for one record, if we have an ideal encoded model, given all tokens’ the first N-1 columns, the model should output each token’s Nth column data as the entire record’s answer.
 
  There is an example (a bigger training example file is at download section, you can see and download it there):
-
-| !          | PUN | S
-| Tokyo      | NNP | S_LOCATION
-| and        | CC  | S
-| New        | NNP | B_LOCATION
-| York       | NNP | E_LOCATION
-| are        | VBP | S
-| major      | JJ  | S
-| financial  | JJ  | S
-| centers    | NNS | S
-| .          | PUN | S
-|            |     |    
-| !          | PUN | S
-| p          | FW  | S
-| '          | PUN | S
-| y          | NN  | S
-| h          | FW  | S
-| 44         | CD  | S
-| University | NNP | B_ORGANIZATION
-| of         | IN  | M_ORGANIZATION
-| Texas      | NNP | M_ORGANIZATION
-| Austin     | NNP | E_ORGANIZATION
+!          | PUN | S
+Tokyo      | NNP | S_LOCATION
+and        | CC  | S
+New        | NNP | B_LOCATION
+York       | NNP | E_LOCATION
+are        | VBP | S
+major      | JJ  | S
+financial  | JJ  | S
+centers    | NNS | S
+.          | PUN | S
+           |     |    
+!          | PUN | S
+p          | FW  | S
+'          | PUN | S
+y          | NN  | S
+h          | FW  | S
+44         | CD  | S
+University | NNP | B_ORGANIZATION
+of         | IN  | M_ORGANIZATION
+Texas      | NNP | M_ORGANIZATION
+Austin     | NNP | E_ORGANIZATION
 
 The example is for labeling named entities in records. It has two records and each token has three columns. The first column is the term of a token, the second column is the token’s pos-tag result and the third column is to describe whether the token is a named entity or a part of named entity and its type. The first and the second columns are input data for encoding model, and the third column is the model ideal output as answer.
 
@@ -136,8 +135,3 @@ CRFSharpConsole.exe -decode <options>
 Here is an example:  
  CRFSharpConsole.exe -decode -modelfile ner.model -inputfile ner_test.txt -outputfile ner_test_result.txt -nbest 5 -prob
 
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
