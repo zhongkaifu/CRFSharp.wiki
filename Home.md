@@ -23,7 +23,7 @@ Training corpus contains many records to describe what the model should be. For 
 
  When CRFSharp encodes, if the column size is N, according template file describes, the first N-1 columns will usually be used as input data to generate binary feature set and train model. The Nth column (aka last column) is the answer that the model should output. The means, for one record, if we have an ideal encoded model, given all tokens’ the first N-1 columns, the model should output each token’s Nth column data as the entire record’s answer.
 
- There is an example (a bigger training example file is at download section, you can see and download it there):
+ There is an example (a bigger training example file is at download section, you can see and download it there):  
 !          | PUN | S
 Tokyo      | NNP | S_LOCATION
 and        | CC  | S
