@@ -107,7 +107,7 @@ The entire encoding process contains four main steps as follows:
 M_RANK_1 [FR=47658, TE=54.84%]  
 M_RANK_2:27.07% M_RANK_0:26.65% E_RANK_0:0.31% B_RANK_0:0.21% E_RANK_1:0.19%  
 iter=65 terr=0.320290 serr=0.717372 diff=0.0559666295793355 fsize=73762836(1.10% act) Time span: 00:31:56.4866295, Aver. time span per iter: 00:00:29  
-The encoding information has two parts. The first part is information about each tag, the second part is information in overview.For each tag, it has two lines information. The first line shows the number of this tag in total (FR) and current token error rate (TE) about this tag. The second line shows this tag's token error distribution. In above example, in No.65 iteration, M_RANK_1 tag's token error rate is 54.84% in total. In these token error, 27.07% is M_RANK_2, 26.65% is M_RANK_0 and so on.For second part (information in overview), some global information is showed.
+The encoding information has two parts. The first part is information about each tag, the second part is information in overview.For each tag, it has two lines information. The first line shows the number of this tag in total (FR) and current token error rate (TE) about this tag. The second line shows this tag's token error distribution. In above example, in No.65 iteration, M_RANK_1 tag's token error rate is 54.84% in total. In these token error, 27.07% is M_RANK_2, 26.65% is M_RANK_0 and so on.For second part (information in overview), some global information is showed.   
 **iter** : the number of iteration processed  
 **terr** : tag's token error rate in all  
 **serr** : record's error rate in all  
@@ -124,3 +124,20 @@ After encoding process is finished, the following files will be generated.
  file3: **[model file name]**.alpha  
  This is feature set weight score file. It contains all features' weight score.  
 
+# Decode model
+This mode is used to decode and test encoded model. Besides -decode parameter, there are some other required and optional parameters:  
+CRFSharpConsole.exe -decode <options>  
+-modelfile <string> : The model file used for decoding  
+-inputfile <string> : The input file to predict its content tags  
+-outputfile <string> : The output file to save predicted result  
+-nbest <int> : Output n-best result, default value is 1  
+-prob : output probability, default is not output  
+
+Here is an example:  
+ CRFSharpConsole.exe -decode -modelfile ner.model -inputfile ner_test.txt -outputfile ner_test_result.txt -nbest 5 -prob
+
+dog | bird | cat
+----|------|----
+foo | foo  | foo
+bar | bar  | bar
+baz | baz  | baz
