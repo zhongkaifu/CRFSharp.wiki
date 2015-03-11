@@ -216,20 +216,84 @@ Besides command line tool, to encode and decode CRF model, you can also add CRFS
 The following paragraphs show how to use CRFSharpWrapper.dll in a project
 
 # Encode model
-
-1. Add CRFSharpWrapper.dll as reference
-2. Add following code snippet
+1. Add CRFSharpWrapper.dll as reference  
+2. Add following code snippet  
 `
-int max_iter = 1000;
-int min_feature_freq = 2;
-double min_diff = 0.0001;
-double slot_usage_rate_threshold = 0.95;
-int threads_num = 1;
-string strTemplateFileName = null; //template file name
-string strTrainingCorpus = null; //training corpus file name
-string strEncodedModelFileName = null; //encoded model file name
-bool bDebugMode = false;
-CRFSharpWrapper.Encoder encoder = new CRFSharpWrapper.Encoder();
-encoder.Learn(strTemplateFileName, strTrainingCorpus, strEncodedModelFileName, max_iter, min_feature_freq, min_diff, 1, threads_num, slot_usage_rate_threshold, bDebugMode);
+int max_iter = 1000;  
+int min_feature_freq = 2;  
+double min_diff = 0.0001;  
+double slot_usage_rate_threshold = 0.95;  
+int threads_num = 1;  
+string strTemplateFileName = null; //template file name  
+string strTrainingCorpus = null; //training corpus file name  
+string strEncodedModelFileName = null; //encoded model file name  
+bool bDebugMode = false;  
+CRFSharpWrapper.Encoder encoder = new CRFSharpWrapper.Encoder();  
+encoder.Learn(strTemplateFileName, strTrainingCorpus, strEncodedModelFileName, max_iter, min_feature_freq, min_diff, 1, threads_num, slot_usage_rate_threshold, bDebugMode);  
 `
 The Encoder.Learn is wrapped encoder interface. It's defined as follows:
+`
+//encoding CRF model from training corpus  
+public bool Learn(string templfile, //template file name  
+         string trainfile, //training corpus file name  
+         string modelfile, //encoded model file name  
+         int maxitr, //maximum iteration, when encoding iteration reaches this value, the process will be ended.  
+         int freq, //minimum feature frequency, if one feature's frequency is less than this value, the feature will be dropped.  
+         double eta, //minimum diff value, when diff less than the value consecutive 3 times, the process will be ended.  
+         float C,  
+         int thread_num, //the amount of threads used to train model.  
+         double slot_usage_rate_threshold, //the slot usage rate threshold when building feature set.  
+         bool bDebugMode //encode model as debug mode if it is true  
+      )  
+`
+
+# Decode model
+1. Add CRFSharpWrapper.dll as reference  
+2. Add following code snippet  
+
+`
+//Initialize  
+//Create CRFSharp wrapper instance. It's a global instance  
+CRFSharpWrapper.Decoder crfWrapper = new CRFSharpWrapper.Decoder();  
+//Load model from file  
+if (crfWrapper.LoadModel(strModelFileName) == false)  
+{  
+return false;  
+}  
+//Create decoder tagger instance. If the running environment is multi-threads, each thread needs a separated instance  
+CRFSharpWrapper.SegDecoderTagger tagger = crfWrapper.CreateTagger();  
+if (tagger == null)  
+{  
+return false;  
+}  
+  
+//Process  
+List<List<string>> featureSet = BuildFeatureSet(strTestText); //Build feature set from given test text.  
+crfWrapper.Segment(crf_out, tagger, featureSet, 1, 0); //Label tokens according feature set and save result into crf_out.  
+  
+//Parse result and save N-best result into rstList  
+List<string> rstList = new List<string>();  
+for (int i = 0; i < crf_out.nbest; i++)  
+{  
+    string strout = "";  
+    crf_term_out crf_term_out = crf_out.term_buf[i];  
+    for (int j = 0; j < crf_term_out.Count; j++)  
+    {  
+        string str = strTestText.Substring(crf_term_out.offsetList[j], crf_term_out.lengthList[j]);  
+        string strNE = crf_term_out.nePropList[j].strTag;  
+        strout += str + "[" + strNE + "] ";  
+    }  
+    rstList.Add(strout);  
+}  
+//An example for feature set builidng. Only use 1-dim character based feature  
+privatestatic List<List<string>> BuildFeatureSet(string str)  
+{  
+    List<List<string>> sinbuf = new List<List<string>>();  
+foreach (char ch in str)  
+   {  
+       sinbuf.Add(new List<string>());  
+       sinbuf[sinbuf.Count - 1].Add(ch.ToString());  
+   }  
+return sinbuf;  
+}  
+`
