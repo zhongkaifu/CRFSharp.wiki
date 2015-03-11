@@ -25,28 +25,27 @@ Training corpus contains many records to describe what the model should be. For 
 
  There is an example (a bigger training example file is at download section, you can see and download it there):
 
-| ---------- |:---:| --------------:|
-| !          | PUN | S              |  
-| Tokyo      | NNP | S_LOCATION     |  
-| and        | CC  | S              |  
-| New        | NNP | B_LOCATION     |  
-| York       | NNP | E_LOCATION     |  
-| are        | VBP | S              |  
-| major      | JJ  | S              |  
-| financial  | JJ  | S              |  
-| centers    | NNS | S              |  
-| .          | PUN | S              |  
-|            |     |                |  
-| !          | PUN | S              |  
-| p          | FW  | S              |  
-| '          | PUN | S              |  
-| y          | NN  | S              |  
-| h          | FW  | S              |  
-| 44         | CD  | S              |  
-| University | NNP | B_ORGANIZATION |  
-| of         | IN  | M_ORGANIZATION |  
-| Texas      | NNP | M_ORGANIZATION |  
-| Austin     | NNP | E_ORGANIZATION |  
+| !          | PUN | S
+| Tokyo      | NNP | S_LOCATION
+| and        | CC  | S
+| New        | NNP | B_LOCATION
+| York       | NNP | E_LOCATION
+| are        | VBP | S
+| major      | JJ  | S
+| financial  | JJ  | S
+| centers    | NNS | S
+| .          | PUN | S
+|            |     |    
+| !          | PUN | S
+| p          | FW  | S
+| '          | PUN | S
+| y          | NN  | S
+| h          | FW  | S
+| 44         | CD  | S
+| University | NNP | B_ORGANIZATION
+| of         | IN  | M_ORGANIZATION
+| Texas      | NNP | M_ORGANIZATION
+| Austin     | NNP | E_ORGANIZATION
 
 The example is for labeling named entities in records. It has two records and each token has three columns. The first column is the term of a token, the second column is the token’s pos-tag result and the third column is to describe whether the token is a named entity or a part of named entity and its type. The first and the second columns are input data for encoding model, and the third column is the model ideal output as answer.
 
@@ -99,11 +98,11 @@ Note: -hugelexmem is only used for special task, and it is not recommended for c
 A command line example as follows:
 CRFSharpConsole.exe -encode -template template.1 -trainfile ner.train -modelfile ner.model -maxiter 100 -minfeafreq 1 -mindiff 0.0001 -thread 4 –debug
 
-The entire encoding process contains four main steps as follows:
+The entire encoding process contains four main steps as follows:  
 1. Load train corpus from file, generate and select feature set according templates.  
-2. Build selected feature set index data as double array trie-tree format, and save them into file
-3. Run encoding process iteratively to tune feature values until reach end condition
-4. Save encoded feature values into file
+2. Build selected feature set index data as double array trie-tree format, and save them into file.  
+3. Run encoding process iteratively to tune feature values until reach end condition.  
+4. Save encoded feature values into file.  
  In step 3, after run each iteration, some detailed encoding information will be show. For example:  
 M_RANK_1 [FR=47658, TE=54.84%]  
 M_RANK_2:27.07% M_RANK_0:26.65% E_RANK_0:0.31% B_RANK_0:0.21% E_RANK_1:0.19%  
