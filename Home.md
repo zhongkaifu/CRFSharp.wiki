@@ -24,16 +24,33 @@ Training corpus contains many records to describe what the model should be. For 
  When CRFSharp encodes, if the column size is N, according template file describes, the first N-1 columns will usually be used as input data to generate binary feature set and train model. The Nth column (aka last column) is the answer that the model should output. The means, for one record, if we have an ideal encoded model, given all tokens’ the first N-1 columns, the model should output each token’s Nth column data as the entire record’s answer.
 
  There is an example (a bigger training example file is at download section, you can see and download it there):
-
-
-
-
+| !          | PUN | S              |
+| Tokyo      | NNP | S_LOCATION     |
+| and        | CC  | S              |
+| New        | NNP | B_LOCATION     |
+| York       | NNP | E_LOCATION     |
+| are        | VBP | S              |
+| major      | JJ  | S              |
+| financial  | JJ  | S              |
+| centers    | NNS | S              |
+| .          | PUN | S              |
+|            |     |                |
+| !          | PUN | S              |
+| p          | FW  | S              |
+| '          | PUN | S              |
+| y          | NN  | S              |
+| h          | FW  | S              |
+| 44         | CD  | S              |
+| University | NNP | B_ORGANIZATION |
+| of         | IN  | M_ORGANIZATION |
+| Texas      | NNP | M_ORGANIZATION |
+| Austin     | NNP | E_ORGANIZATION |
 The example is for labeling named entities in records. It has two records and each token has three columns. The first column is the term of a token, the second column is the token’s pos-tag result and the third column is to describe whether the token is a named entity or a part of named entity and its type. The first and the second columns are input data for encoding model, and the third column is the model ideal output as answer.
 
 In above example, we designed output answer as "POS_TYPE". POS means the position of the term in the chunk or named entity, TYPE means the output type of the term. 
 
 For POS, it supports four types as follows: 
-S : the chunk has only one term 
+S: the chunk has only one term 
 B: the begin term of the chunk 
 M: one of the middle term in the chunk 
 E: the end term of the chunk 
@@ -45,3 +62,13 @@ For TYPE, the example contains many types as follows:
 
 # Test file format
 Test file has the similar format as training file. The only different between training and test file is the last column. In test file, all columns are features for CRF model.
+
+# CRFSharp command line tools
+CRFSharpConsole.exe is a command line tool to encode and decode CRF model. By default, the help information showed as follows:
+ Linear-chain CRF encoder & decoder by Zhongkai Fu (fuzhongkai@gmail.com)
+**CRFSharpConsole.exe** [parameter list...]
+**-encode** [parameter list...] - Encode CRF model from given training corpus
+**-decode** [parameter list...] - Decode CRF model to label text
+**-shrink** [parameter list...] - Shrink encoded CRF model size 
+
+ As the above information shows, the tool provides two run modes. Encode mode is for training model, and decode mode is for testing model. The following paragraphs introduces how to use these two modes.
