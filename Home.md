@@ -66,9 +66,9 @@ For TYPE, the example contains many types as follows:
 Test file has the similar format as training file. The only different between training and test file is the last column. In test file, all columns are features for CRF model.
 
 # CRFSharp command line tools
-CRFSharpConsole.exe is a command line tool to encode and decode CRF model. By default, the help information showed as follows:
- Linear-chain CRF encoder & decoder by Zhongkai Fu (fuzhongkai@gmail.com)
-**CRFSharpConsole.exe** [parameter list...]
+CRFSharpConsole.exe is a command line tool to encode and decode CRF model. By default, the help information showed as follows:  
+ Linear-chain CRF encoder & decoder by Zhongkai Fu (fuzhongkai@gmail.com)  
+**CRFSharpConsole.exe** [parameter list...]  
 **-encode** [parameter list...] - Encode CRF model from given training corpus
 **-decode** [parameter list...] - Decode CRF model to label text
 **-shrink** [parameter list...] - Shrink encoded CRF model size 
@@ -76,8 +76,8 @@ CRFSharpConsole.exe is a command line tool to encode and decode CRF model. By de
  As the above information shows, the tool provides two run modes. Encode mode is for training model, and decode mode is for testing model. The following paragraphs introduces how to use these two modes.
 
 # Encode model
-This mode is used to train CRF model from training corpus. Besides -encode parameter, the command line parameters as follows:
-**CRFSharpConsole.exe** -encode [parameters list]
+This mode is used to train CRF model from training corpus. Besides -encode parameter, the command line parameters as follows:  
+**CRFSharpConsole.exe** -encode [parameters list]  
 **-template** <filename>: template file name  
 **-trainfile** <filename>: training corpus file name  
 **-modelfile** <filename>: encoded model file name  
@@ -117,10 +117,10 @@ The encoding information has two parts. The first part is information about each
 **Aver. time span per iter** : the average time span for each iteration  
 
 After encoding process is finished, the following files will be generated.
- file1: **[model file name]**
- This is model meta data file. It contains model's global parameters, feature templates, output tags and so on.
- file2: **[model file name]**.feature
- This is feature set lexical dictionary file. It contains all features's strings and corresponding ids. For high performance, it's built by double array tri-tree. In debug mode, [model file name].feature.raw_text which saves lexical dictionary in raw text will be generated.
- file3: **[model file name]**.alpha
- This is feature set weight score file. It contains all features' weight score.
+ file1: **[model file name]**  
+ This is model meta data file. It contains model's global parameters, feature templates, output tags and so on.  
+ file2: **[model file name]**.feature  
+ This is feature set lexical dictionary file. It contains all features's strings and corresponding ids. For high performance, it's built by double array tri-tree. In debug mode, [model file name].feature.raw_text which saves lexical dictionary in raw text will be generated.  
+ file3: **[model file name]**.alpha  
+ This is feature set weight score file. It contains all features' weight score.  
 
