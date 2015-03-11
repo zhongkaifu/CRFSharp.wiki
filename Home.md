@@ -156,24 +156,24 @@ CRFSharp template is totally compatible with CRF++ and used to generate feature 
 
  The rule-string has two types of form, one is constant string, and the other is macro. The simplest macro form is {“%x[row,col]”}. Row specifies the offset between current focusing token and generating feature token in row. Col specifies the absolute column position in corpus. Moreover, combined macro is also supported, for example: {“%x[row1, col1]/%x[row2, col2]”}. When generating feature set, macro will be replaced as specific string. A template file example as follows:
 
-\# Unigram |
-U01:%x[-1,0] |
-U02:%x[0,0] |
-U03:%x[1,0] |
-U04:%x[-1,0]/%x[0,0] | 
-U05:%x[0,0]/%x[1,0]  |
-U06:%x[-1,0]/%x[1,0] |
-U07:%x[-1,1] |
-U08:%x[0,1] |
-U09:%x[1,1] |
-U10:%x[-1,1]/%x[0,1] |
-U11:%x[0,1]/%x[1,1] |
-U12:%x[-1,1]/%x[1,1] |
-U13:C%x[-1,0]/%x[-1,1] | 
-U14:C%x[0,0]/%x[0,1] |
-U15:C%x[1,0]/%x[1,1] |
-# Bigram |
-B |
+\# Unigram  
+U01:%x[-1,0]  
+U02:%x[0,0]  
+U03:%x[1,0]  
+U04:%x[-1,0]/%x[0,0]   
+U05:%x[0,0]/%x[1,0]  
+U06:%x[-1,0]/%x[1,0]  
+U07:%x[-1,1]  
+U08:%x[0,1]  
+U09:%x[1,1]  
+U10:%x[-1,1]/%x[0,1]  
+U11:%x[0,1]/%x[1,1]  
+U12:%x[-1,1]/%x[1,1]  
+U13:C%x[-1,0]/%x[-1,1]   
+U14:C%x[0,0]/%x[0,1]  
+U15:C%x[1,0]/%x[1,1]  
+# Bigram  
+B  
 
 In this template file, it contains both unigram and bigram templates. Assuming current focusing token is “York NNP E_LOCATION” in the first record in training corpus above, the generated unigram feature set as follows:
 
