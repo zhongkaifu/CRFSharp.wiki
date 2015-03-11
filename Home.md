@@ -25,11 +25,8 @@ Training corpus contains many records to describe what the model should be. For 
 
  There is an example (a bigger training example file is at download section, you can see and download it there):  
 
-dog        | bird | cat
+Word       | Pos  | Tag
 -----------|------|----
-foo        | foo  | foo
-bar        | bar  | bar
-baz        | baz  | baz
 !          | PUN  | S
 Tokyo      | NNP  | S_LOCATION
 and        | CC   | S
