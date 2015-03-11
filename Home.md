@@ -172,26 +172,26 @@ U12:%x[-1,1]/%x[1,1]
 U13:C%x[-1,0]/%x[-1,1]   
 U14:C%x[0,0]/%x[0,1]  
 U15:C%x[1,0]/%x[1,1]  
-# Bigram  
+\# Bigram  
 B  
 
 In this template file, it contains both unigram and bigram templates. Assuming current focusing token is “York NNP E_LOCATION” in the first record in training corpus above, the generated unigram feature set as follows:
 
-U01:New 
-U02:York 
-U03:are 
-U04:New/York 
-U05:York/are 
-U06:New/are 
-U07:NNP 
-U08:NNP 
-U09:are 
-U10:NNP/NNP 
-U11:NNP/VBP 
-U12:NNP/VBP 
-U13:CNew/NNP 
-U14:CYork/NNP 
-U15:Care/VBP 
+U01:New  
+U02:York  
+U03:are  
+U04:New/York  
+U05:York/are  
+U06:New/are  
+U07:NNP  
+U08:NNP  
+U09:are  
+U10:NNP/NNP  
+U11:NNP/VBP  
+U12:NNP/VBP  
+U13:CNew/NNP  
+U14:CYork/NNP  
+U15:Care/VBP  
 
 Although U07 and U08, U11 and U12’s rule-string are the same, we can still distinguish them by id string.
 
