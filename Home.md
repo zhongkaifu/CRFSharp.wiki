@@ -25,6 +25,7 @@ Training corpus contains many records to describe what the model should be. For 
 
  There is an example (a bigger training example file is at download section, you can see and download it there):
 
+| ---------- |:---:| --------------:|
 | !          | PUN | S              |  
 | Tokyo      | NNP | S_LOCATION     |  
 | and        | CC  | S              |  
@@ -103,7 +104,7 @@ The entire encoding process contains four main steps as follows:
 2. Build selected feature set index data as double array trie-tree format, and save them into file
 3. Run encoding process iteratively to tune feature values until reach end condition
 4. Save encoded feature values into file
- In step 3, after run each iteration, some detailed encoding information will be show. For example:
+ In step 3, after run each iteration, some detailed encoding information will be show. For example:  
 M_RANK_1 [FR=47658, TE=54.84%]  
 M_RANK_2:27.07% M_RANK_0:26.65% E_RANK_0:0.31% B_RANK_0:0.21% E_RANK_1:0.19%  
 iter=65 terr=0.320290 serr=0.717372 diff=0.0559666295793355 fsize=73762836(1.10% act) Time span: 00:31:56.4866295, Aver. time span per iter: 00:00:29  
@@ -116,9 +117,9 @@ The encoding information has two parts. The first part is information about each
 **Time span** : how long the encoding process has been taken  
 **Aver. time span per iter** : the average time span for each iteration  
 
-After encoding process is finished, the following files will be generated.
+After encoding process is finished, the following files will be generated.  
  file1: **[model file name]**  
- This is model meta data file. It contains model's global parameters, feature templates, output tags and so on.  
+ This is model meta data file. It contains model's global parameters, feature templates, output tags and so on.    
  file2: **[model file name]**.feature  
  This is feature set lexical dictionary file. It contains all features's strings and corresponding ids. For high performance, it's built by double array tri-tree. In debug mode, [model file name].feature.raw_text which saves lexical dictionary in raw text will be generated.  
  file3: **[model file name]**.alpha  
