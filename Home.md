@@ -232,7 +232,7 @@ CRFSharpWrapper.Encoder encoder = new CRFSharpWrapper.Encoder();
 encoder.Learn(strTemplateFileName, strTrainingCorpus, strEncodedModelFileName, max_iter, min_feature_freq, min_diff, 1, threads_num, slot_usage_rate_threshold, bDebugMode);  
 ```
 The Encoder.Learn is wrapped encoder interface. It's defined as follows:
-`
+```c#
 //encoding CRF model from training corpus  
 public bool Learn(string templfile, //template file name  
          string trainfile, //training corpus file name  
@@ -245,13 +245,13 @@ public bool Learn(string templfile, //template file name
          double slot_usage_rate_threshold, //the slot usage rate threshold when building feature set.  
          bool bDebugMode //encode model as debug mode if it is true  
       )  
-`
+```
 
 # Decode model
 1. Add CRFSharpWrapper.dll as reference  
 2. Add following code snippet  
 
-`
+```c#
 //Initialize  
 //Create CRFSharp wrapper instance. It's a global instance  
 CRFSharpWrapper.Decoder crfWrapper = new CRFSharpWrapper.Decoder();  
@@ -296,4 +296,16 @@ foreach (char ch in str)
    }  
 return sinbuf;  
 }  
-`
+```
+The Decoder.Segment is wrapped decoder interface. It's defined as follows:
+```c#
+ //Segment given text
+ public int Segment(crf_out pout, //segment result
+     SegDecoderTagger tagger, //Tagger per thread
+     List<List<string>> inbuf, //feature set for segment
+     int nbest_value, //N-best result is needed
+     int vlevel_value //0 - no need to calculate probability, 
+                      //1 - calculate all types probability
+                      //2 - only calculate named entity's probability
+     )
+```
